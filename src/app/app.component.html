@@ -1,0 +1,23 @@
+<main>
+  <section>
+    <p class="eyebrow">npm consumer demo</p>
+    <h1>Using ngx-search-box from npm.</h1>
+    <p>This application installs the published library package rather than linking to the library workspace.</p>
+
+    <ngx-search-box
+      [(value)]="query"
+      placeholder="Search policies, customers, or claims"
+      [debounceTime]="300"
+      (search)="search($event)"
+      (submitted)="search($event)"
+    />
+
+    <p class="result" aria-live="polite">
+      @if (lastSearch) {
+        Searching for: <strong>{{ lastSearch }}</strong>
+      } @else {
+        Type something to fetch results.
+      }
+    </p>
+  </section>
+</main>
